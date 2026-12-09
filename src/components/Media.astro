@@ -1,0 +1,583 @@
+---
+// Medienseite: Logo-Downloads, Farben und Schriften der Marke
+import '@fontsource/cormorant-garamond/700.css';
+import '@fontsource-variable/manrope';
+import Layout from '../layouts/Layout.astro';
+import { ui, type Lang } from '../i18n';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang].media;
+const base = '/media';
+const zip = `${base}/schmid-business-solutions-logoset.zip`;
+---
+
+<Layout title={t.title} lang={lang} page="media" description={t.description}>
+	<main class="media">
+		<section class="intro container">
+			<p class="eyebrow reveal">{t.eyebrow}</p>
+			<h1 class="reveal reveal-2">
+				{t.h1a}<br />
+				<span class="accent">{t.h1b}</span>
+			</h1>
+			<p class="lead reveal reveal-3">{t.lead}</p>
+			<div class="actions reveal reveal-4">
+				<a class="btn btn-primary" href={zip} download>{t.zip} <span aria-hidden="true">↓</span></a>
+				<a class="btn btn-ghost" href={`${base}/${t.guideFile}`} target="_blank" rel="noopener">{t.guide}</a>
+			</div>
+		</section>
+
+		<!-- Logo -->
+		<section class="block container" aria-labelledby="logo-titel">
+			<p class="eyebrow in-view">{t.logoEyebrow}</p>
+			<h2 id="logo-titel" class="in-view">{t.logoTitle}</h2>
+			<p class="block-text in-view">{t.logoText}</p>
+			<div class="tiles">
+				{
+					t.logos.map((l) => (
+						<article class="card tile in-view">
+							<div class:list={['stage', l.dark ? 'stage-dark' : 'stage-light']}>
+								<img src={`${base}/schmidbusiness-logo-${l.key}.svg`} width="544" height="119" alt={`Logo ${l.name}`} loading="lazy" />
+							</div>
+							<div class="tile-foot">
+								<div>
+									<h3>{l.name}</h3>
+									<p>{l.note}</p>
+								</div>
+								<div class="formats">
+									<a href={`${base}/schmidbusiness-logo-${l.key}.svg`} download>SVG</a>
+									<a href={`${base}/schmidbusiness-logo-${l.key}-3000px.png`} download>PNG</a>
+									<a href={`${base}/schmidbusiness-logo-${l.key}.pdf`} download>PDF</a>
+								</div>
+							</div>
+						</article>
+					))
+				}
+			</div>
+
+			<h3 class="sub in-view">{t.iconTitle}</h3>
+			<p class="block-text in-view">{t.iconText}</p>
+			<div class="tiles">
+				{
+					t.icons.map((l) => (
+						<article class="card tile in-view">
+							<div class:list={['stage', 'stage-icon', l.dark ? 'stage-dark' : 'stage-light']}>
+								<img src={`${base}/schmidbusiness-icon-${l.key}.svg`} width="96" height="96" alt={l.name} loading="lazy" />
+							</div>
+							<div class="tile-foot">
+								<div>
+									<h3>{l.name}</h3>
+									<p>{l.note}</p>
+								</div>
+								<div class="formats">
+									<a href={`${base}/schmidbusiness-icon-${l.key}.svg`} download>SVG</a>
+									<a href={`${base}/schmidbusiness-icon-${l.key}-1024px.png`} download>PNG</a>
+									<a href={`${base}/schmidbusiness-icon-${l.key}.pdf`} download>PDF</a>
+								</div>
+							</div>
+						</article>
+					))
+				}
+			</div>
+		</section>
+
+		<!-- Farben -->
+		<section class="block container" aria-labelledby="farben-titel">
+			<p class="eyebrow in-view">{t.colorsEyebrow}</p>
+			<h2 id="farben-titel" class="in-view">{t.colorsTitle}</h2>
+			<p class="block-text in-view">{t.colorsText}</p>
+			<div class="swatches">
+				{
+					t.colors.map((c) => (
+						<article class="card swatch in-view">
+							<button
+								type="button"
+								class:list={['chip', { 'chip-light': c.light }]}
+								style={`background:${c.hex}`}
+								data-hex={c.hex}
+								data-copied={t.copied}
+								aria-label={`${t.copy}: ${c.hex}`}
+							>
+								<span>{c.hex}</span>
+							</button>
+							<div class="swatch-body">
+								<h3>{c.name}</h3>
+								<p class="swatch-use">{c.use}</p>
+								<dl>
+									<div><dt>HEX</dt><dd>{c.hex}</dd></div>
+									<div><dt>RGB</dt><dd>{c.rgb}</dd></div>
+									<div><dt>CMYK</dt><dd>{c.cmyk}</dd></div>
+								</dl>
+							</div>
+						</article>
+					))
+				}
+			</div>
+			<p class="note in-view">{t.cmykNote}</p>
+		</section>
+
+		<!-- Schriften -->
+		<section class="block container" aria-labelledby="schriften-titel">
+			<p class="eyebrow in-view">{t.fontsEyebrow}</p>
+			<h2 id="schriften-titel" class="in-view">{t.fontsTitle}</h2>
+			<p class="block-text in-view">{t.fontsText}</p>
+			<div class="fonts">
+				{
+					t.fonts.map((f) => (
+						<article class="card font in-view">
+							<p class:list={['specimen', `specimen-${f.id}`]} aria-hidden="true">{f.sample}</p>
+							<h3>{f.name}</h3>
+							<p class="font-weight">{f.weight}</p>
+							<p class="font-use">{f.use}</p>
+							<a href={f.url} target="_blank" rel="noopener">Google Fonts ↗</a>
+						</article>
+					))
+				}
+			</div>
+		</section>
+
+		<!-- Verwendung -->
+		<section class="block container" aria-labelledby="regeln-titel">
+			<p class="eyebrow in-view">{t.rulesEyebrow}</p>
+			<h2 id="regeln-titel" class="in-view">{t.rulesTitle}</h2>
+			<div class="rules">
+				<article class="card rule in-view">
+					<h3 class="rule-do">{t.doTitle}</h3>
+					<ul>{t.dos.map((d) => <li>{d}</li>)}</ul>
+				</article>
+				<article class="card rule in-view">
+					<h3 class="rule-dont">{t.dontTitle}</h3>
+					<ul>{t.donts.map((d) => <li>{d}</li>)}</ul>
+				</article>
+			</div>
+		</section>
+
+		<!-- Kontakt -->
+		<section class="block container">
+			<div class="card contact in-view">
+				<div>
+					<h2>{t.contactTitle}</h2>
+					<p>
+						{t.contactText}{' '}
+						<a href="mailto:office@schmidbusiness.com">office@schmidbusiness.com</a>
+					</p>
+				</div>
+				<a class="btn btn-primary" href={zip} download>{t.zip} <span aria-hidden="true">↓</span></a>
+			</div>
+		</section>
+	</main>
+
+	<script is:inline>
+		document.querySelectorAll('.chip[data-hex]').forEach(function (chip) {
+			chip.addEventListener('click', function () {
+				if (!navigator.clipboard) return;
+				var label = chip.querySelector('span');
+				navigator.clipboard.writeText(chip.dataset.hex).then(function () {
+					label.textContent = chip.dataset.copied;
+					setTimeout(function () {
+						label.textContent = chip.dataset.hex;
+					}, 1400);
+				});
+			});
+		});
+	</script>
+</Layout>
+
+<style>
+	.intro {
+		padding-top: clamp(56px, 8vw, 112px);
+	}
+
+	h1 {
+		margin: 0;
+		font-size: clamp(40px, 6vw, 76px);
+		font-weight: 700;
+		line-height: 1.04;
+		letter-spacing: -0.035em;
+	}
+
+	.lead {
+		margin: clamp(20px, 2.4vw, 30px) 0 0;
+		max-width: 38em;
+		font-size: clamp(18px, 1.6vw, 21px);
+		color: var(--text-2);
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 14px;
+		margin-top: clamp(28px, 3.5vw, 44px);
+	}
+
+	.block {
+		padding-top: clamp(64px, 8vw, 120px);
+	}
+
+	h2 {
+		margin: 0;
+		font-size: clamp(30px, 3.6vw, 46px);
+		font-weight: 700;
+		line-height: 1.1;
+		letter-spacing: -0.03em;
+	}
+
+	.block-text {
+		margin: 16px 0 0;
+		max-width: 44em;
+		color: var(--text-2);
+	}
+
+	.sub {
+		margin: clamp(44px, 5vw, 64px) 0 0;
+		font-size: 24px;
+		font-weight: 600;
+		letter-spacing: -0.02em;
+	}
+
+	.card {
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		background: var(--card);
+		backdrop-filter: blur(12px);
+		-webkit-backdrop-filter: blur(12px);
+	}
+
+	/* ---------- Logo-Kacheln ---------- */
+	.tiles {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 16px;
+		margin-top: clamp(24px, 3vw, 36px);
+	}
+
+	.tile {
+		overflow: hidden;
+	}
+
+	.stage {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		aspect-ratio: 16 / 8;
+		padding: 12% 14%;
+	}
+
+	.stage-light {
+		background: #fff;
+	}
+
+	.stage-dark {
+		background: #05060b;
+		border-bottom: 1px solid var(--line);
+	}
+
+	.stage img {
+		display: block;
+		width: 100%;
+		max-width: 360px;
+		height: auto;
+	}
+
+	.stage-icon {
+		aspect-ratio: 16 / 6;
+		padding: 0;
+	}
+
+	.stage-icon img {
+		width: 96px;
+	}
+
+	.tile-foot {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px 20px;
+		padding: 18px 22px 20px;
+	}
+
+	.tile-foot h3 {
+		margin: 0;
+		font-size: 17px;
+		font-weight: 600;
+	}
+
+	.tile-foot p {
+		margin: 2px 0 0;
+		font-size: 14px;
+		color: var(--muted);
+	}
+
+	.formats {
+		display: flex;
+		gap: 8px;
+	}
+
+	.formats a {
+		padding: 7px 13px;
+		border: 1px solid var(--line-2);
+		border-radius: 10px;
+		font-size: 13px;
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		text-decoration: none;
+		color: var(--text);
+		transition: border-color 0.3s, color 0.3s, background 0.3s;
+	}
+
+	.formats a:hover {
+		border-color: var(--accent);
+		color: var(--accent);
+		background: rgba(20, 214, 168, 0.06);
+	}
+
+	/* ---------- Farben ---------- */
+	.swatches {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 16px;
+		margin-top: clamp(24px, 3vw, 36px);
+	}
+
+	.swatch {
+		overflow: hidden;
+	}
+
+	.chip {
+		display: flex;
+		align-items: flex-end;
+		width: 100%;
+		height: 112px;
+		padding: 14px 18px;
+		border: 0;
+		border-bottom: 1px solid var(--line);
+		font-family: var(--sans);
+		font-size: 14px;
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		color: #fff;
+		cursor: pointer;
+	}
+
+	.chip-light {
+		color: #05060b;
+	}
+
+	.swatch-body {
+		padding: 18px 20px 20px;
+	}
+
+	.swatch h3 {
+		margin: 0;
+		font-size: 17px;
+		font-weight: 600;
+	}
+
+	.swatch-use {
+		margin: 2px 0 14px;
+		font-size: 14px;
+		color: var(--muted);
+	}
+
+	dl {
+		margin: 0;
+		font-size: 14px;
+	}
+
+	dl div {
+		display: flex;
+		justify-content: space-between;
+		gap: 12px;
+		padding: 6px 0;
+		border-top: 1px solid var(--line);
+	}
+
+	dt {
+		color: var(--muted);
+		letter-spacing: 0.08em;
+		font-size: 12px;
+		font-weight: 600;
+	}
+
+	dd {
+		margin: 0;
+		color: var(--text-2);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.note {
+		margin: 18px 0 0;
+		font-size: 14px;
+		color: var(--muted);
+	}
+
+	/* ---------- Schriften ---------- */
+	.fonts {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 16px;
+		margin-top: clamp(24px, 3vw, 36px);
+	}
+
+	.font {
+		display: flex;
+		flex-direction: column;
+		padding: 26px 24px 24px;
+	}
+
+	.specimen {
+		display: flex;
+		align-items: center;
+		min-height: 84px;
+		margin: 0 0 22px;
+		padding-bottom: 22px;
+		border-bottom: 1px solid var(--line);
+		color: var(--text);
+		line-height: 1.15;
+	}
+
+	.specimen-cormorant {
+		font-family: 'Cormorant Garamond', serif;
+		font-size: 40px;
+		font-weight: 700;
+		letter-spacing: 0.34em;
+	}
+
+	.specimen-manrope {
+		font-family: 'Manrope Variable', sans-serif;
+		font-size: 17px;
+		font-weight: 500;
+		letter-spacing: 0.3em;
+		color: var(--accent);
+	}
+
+	.specimen-inter {
+		font-size: 22px;
+		font-weight: 600;
+		letter-spacing: -0.02em;
+	}
+
+	.font h3 {
+		margin: 0;
+		font-size: 19px;
+		font-weight: 600;
+	}
+
+	.font-weight {
+		margin: 2px 0 12px;
+		font-size: 14px;
+		color: var(--accent);
+	}
+
+	.font-use {
+		margin: 0 0 18px;
+		font-size: 15px;
+		color: var(--text-2);
+	}
+
+	.font a {
+		margin-top: auto;
+		font-size: 14px;
+		font-weight: 600;
+		text-decoration: none;
+		color: var(--text);
+	}
+
+	.font a:hover {
+		color: var(--accent);
+	}
+
+	/* ---------- Regeln ---------- */
+	.rules {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 16px;
+		margin-top: clamp(24px, 3vw, 36px);
+	}
+
+	.rule {
+		padding: 26px 26px 22px;
+	}
+
+	.rule h3 {
+		margin: 0 0 12px;
+		font-size: 13px;
+		font-weight: 600;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+	}
+
+	.rule-do {
+		color: var(--accent);
+	}
+
+	.rule-dont {
+		color: #ff8a7a;
+	}
+
+	.rule ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.rule li {
+		padding: 12px 0;
+		border-top: 1px solid var(--line);
+		font-size: 16px;
+		color: var(--text-2);
+	}
+
+	/* ---------- Kontakt ---------- */
+	.contact {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 24px 40px;
+		padding: clamp(26px, 4vw, 44px);
+	}
+
+	.contact h2 {
+		font-size: clamp(24px, 2.6vw, 32px);
+	}
+
+	.contact p {
+		margin: 10px 0 0;
+		color: var(--text-2);
+	}
+
+	.contact p a {
+		color: var(--accent);
+		text-underline-offset: 3px;
+	}
+
+	@media (max-width: 900px) {
+		.swatches,
+		.fonts {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+
+	@media (max-width: 680px) {
+		.tiles,
+		.swatches,
+		.fonts,
+		.rules {
+			grid-template-columns: 1fr;
+		}
+
+		.actions .btn,
+		.contact .btn {
+			width: 100%;
+		}
+
+		.specimen-cormorant {
+			font-size: 34px;
+		}
+	}
+</style>
